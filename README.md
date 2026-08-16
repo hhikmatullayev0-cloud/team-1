@@ -22,25 +22,42 @@ Loyihaning batafsil tavsifi va barcha funksiyalari **`PROMPT.md`** faylida.
 
 ```bash
 npm install
-npm run dev        # sayt (http://localhost:5173)
-npm run bot        # interaktiv Telegram bot (alohida terminalda)
+cp .env.example .env   # Telegram ma'lumotlaringizni kiriting (agar yo'q bo'lsa)
+npm run dev            # sayt (http://localhost:5173)
+npm run bot            # interaktiv Telegram bot (alohida terminalda)
 ```
+
+## 🔐 Telegram sozlamalari (env)
+
+Token va chat id endi **muhit o'zgaruvchilari** orqali beriladi (`src/config.js` o'rniga):
+
+```env
+VITE_TELEGRAM_BOT_TOKEN=123456789:AAH...
+VITE_TELEGRAM_CHAT_ID=123456789
+VITE_TELEGRAM_BOT_USERNAME=sizning_botingiz
+```
+
+- **Local:** `.env` faylida (gitignore qilingan)
+- **Vercel:** Project → Settings → Environment Variables
+- Bot (`server/bot.js`) ham shu o'zgaruvchilarni o'qiydi (`VITE_` yoki `TELEGRAM_` prefiks bilan)
+
+## ▲ Vercel'ga deploy
+
+1. Loyihani GitHub'ga push qiling
+2. [vercel.com/new](https://vercel.com/new) → GitHub repo'ni import qiling
+3. **Settings → Environment Variables** ga qo'shing:
+   - `VITE_TELEGRAM_BOT_TOKEN`
+   - `VITE_TELEGRAM_CHAT_ID`
+   - `VITE_TELEGRAM_BOT_USERNAME`
+4. Deploy — Vercel avtomatik `npm run build` qiladi va `dist/` ni chiqaradi (`vercel.json` SPA routing'ni hal qiladi)
+
+> ⚠️ Vercel **statik hosting** — sayt to'liq ishlaydi (qabul yozilish Telegram'ga boradi), lekin interaktiv bot (`npm run bot`) doimiy jarayon talab qiladi, shuning uchun u alohida mashinada (yoki local) ishlaydi.
 
 ## 🤖 Telegram bot
 
 Interaktiv menyu bot (qabul yozish jarayoni, shifokorlar, xizmatlar).
 
-Sozlash: `src/config.js` (namuna: `src/config.example.js`):
-
-```js
-export const TELEGRAM = {
-  BOT_TOKEN: '',   // @BotFather dan
-  CHAT_ID: '',     // @userinfobot dan
-  BOT_USERNAME: '',
-}
-```
-
-> ⚠️ `src/config.js` gitignore qilingan (token sir bo'lib qoladi).
+> ⚠️ `src/config.js` va `.env` gitignore qilingan (token sir bo'lib qoladi). `src/config.example.js` — namuna.
 
 ## 🛠 Texnologiyalar
 

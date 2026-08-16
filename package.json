@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "bot": "node server/bot.js"
+    "bot": "node --env-file-if-exists=.env server/bot.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.0",

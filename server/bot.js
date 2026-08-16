@@ -1,7 +1,6 @@
 // MediCare interaktiv Telegram boti
 // Ishga tushirish: npm run bot
 import fs from 'node:fs'
-import { TELEGRAM } from '../src/config.js'
 import {
   doctors,
   specialtyLabels,
@@ -10,8 +9,11 @@ import {
   dateOptions,
 } from './doctors.js'
 
-const TOKEN = TELEGRAM.BOT_TOKEN
-const CLINIC_CHAT = TELEGRAM.CHAT_ID
+// Token va chat id — muhit o'zgaruvchilari orqali (Vercel/Railway/.env)
+const TOKEN =
+  process.env.VITE_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || ''
+const CLINIC_CHAT =
+  process.env.VITE_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || ''
 const API = `https://api.telegram.org/bot${TOKEN}`
 
 // Chat holati: chatId -> { step, specialty, doctor, date, time, phone }
@@ -339,6 +341,13 @@ const poll = async () => {
   setTimeout(poll, 1000)
 }
 
-console.log('🤖 MediCare bot ishga tushdi... @Usvdhshvsgsbot')
-console.log('   To‘xtatish: Ctrl+C')
-poll()
+if (!TOKEN) {
+  console.error(
+    '⚠️ Bot token topilmadi. .env faylida VITE_TELEGRAM_BOT_TOKEN ni kiriting\n' +
+      '   yoki Vercel/Railway Environment Variables da sozlang.',
+  )
+} else {
+  console.log('🤖 MediCare bot ishga tushdi... @Usvdhshvsgsbot')
+  console.log('   To‘xtatish: Ctrl+C')
+  poll()
+}
